@@ -1,9 +1,13 @@
 import Sidebar from "./components/Sidebar";
+import Settings from "./components/Settings";
 
 function App() {
     return (
         <>
-            <Sidebar />
+            <div className="flex">
+                <Sidebar />
+                <Settings />
+            </div>
         </>
     );
 }
