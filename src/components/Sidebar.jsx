@@ -9,17 +9,18 @@ import {
     X,
     Sparkles,
 } from "lucide-react";
+import { Link } from "react-router";
 
 export default function Sidebar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [activeIndex, setActiveIndex] = useState(4); // Default: Settings
+    const [activeIndex, setActiveIndex] = useState(0); // Default: Dashboard
 
     const menuItems = [
-        { icon: Home, label: "Dashboard" },
-        { icon: Trophy, label: "Leaderboard" },
-        { icon: Users, label: "Students" },
-        { icon: BarChart3, label: "Analytics" },
-        { icon: Settings, label: "Settings" },
+        { icon: Home, label: "Dashboard", to: "/" },
+        { icon: Trophy, label: "Leaderboard", to: "/leaderboard" },
+        { icon: Users, label: "Students", to: "/students" },
+        { icon: BarChart3, label: "Analytics", to: "/analytics" },
+        { icon: Settings, label: "Settings", to: "/settings" },
     ];
 
     const toggleMobileMenu = () => {
@@ -70,7 +71,7 @@ export default function Sidebar() {
                                 const IconComponent = item.icon;
                                 const isActive = index === activeIndex;
                                 return (
-                                    <li key={index}>
+                                    <Link key={index} to={item.to}>
                                         <button
                                             className={`w-full flex items-center gap-3 px-4 py-3 text-left rounded-lg transition-all duration-200 hover:bg-gray-100 ${isActive
                                                     ? "bg-blue-500 text-white hover:bg-blue-600"
@@ -87,7 +88,7 @@ export default function Sidebar() {
                                             />
                                             <span className="font-medium">{item.label}</span>
                                         </button>
-                                    </li>
+                                    </Link>
                                 );
                             })}
                         </ul>
